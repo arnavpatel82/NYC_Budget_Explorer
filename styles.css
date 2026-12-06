@@ -72,6 +72,24 @@ body {
   fill: #4e3487;
 }
 
+.unit-planned-line,
+.bar-legend__planned {
+  fill: none;
+  stroke: #6b7280;
+  stroke-width: 4px;
+  stroke-dasharray: 2 2;
+}
+
+.unit-bar--modified,
+.bar-legend__modified {
+  fill: #1f2937;
+}
+
+.bar-legend text {
+  fill: #334155;
+  font-size: 10px;
+}
+
 .trend-line--adopted,
 .trend-legend__swatch--adopted {
   stroke: #6b7280;
