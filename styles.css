@@ -5,6 +5,10 @@ body {
   background: #f8fafc;
 }
 
+main > header h1 {
+  font-size: 2rem;
+}
+
 .controls-bar {
   padding: 1rem 0;
   border-top: 1px solid #dbe3ed;
@@ -27,6 +31,15 @@ body {
 .viz-panel__header {
   min-height: 3.5rem;
   margin-bottom: .75rem;
+}
+
+.viz-panel__header h2 {
+  font-size: 1.2rem;
+}
+
+.col-lg-5 > .viz-panel .viz-panel__header {
+  min-height: 0;
+  margin-bottom: .25rem;
 }
 
 .treemap-panel {

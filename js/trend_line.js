@@ -4,7 +4,7 @@ import { clearSvg, drawEmptyState } from "./helpers.js";
 export function renderTrendLine({ trend, selectedAgency, selectedFY }) {
   const svg = clearSvg("#trend-line");
   const { width, height } = config.trend;
-  const margin = { top: 24, right: 20, bottom: 42, left: 76 };
+  const margin = { top: 24, right: 20, bottom: 58, left: 54 };
 
   if (!selectedAgency) {
     drawEmptyState(svg, "Select an agency in the treemap to view its history.", width, height);
@@ -78,7 +78,7 @@ export function renderTrendLine({ trend, selectedAgency, selectedFY }) {
     .y((d) => y(d.value));
 
   for (const item of series) {
-    const values = trend.map((d) => ({ fiscalYear: d.fiscalYear, value: d[item.key] }));
+    const values = trend.map((d) => ({ fiscalYear: d.fiscalYear, value: d[item.key], row: d }));
     plot.append("path")
       .datum(values)
       .attr("class", `trend-line trend-line--${item.key}`)
@@ -94,64 +94,44 @@ export function renderTrendLine({ trend, selectedAgency, selectedFY }) {
 
     // Native SVG titles provide point details without adding a custom tooltip.
     points.append("title")
-      .text((d) => `FY ${d.fiscalYear} ${item.label}: ${formatDollar(d.value)}`);
+      .text((d) => `FY ${d.fiscalYear}\nPlanned: ${formatDollar(d.row.adopted)}\nCurrent modified: ${formatDollar(d.row.modified)}`);
   }
 
   if (selected) {
     const selectedX = x(selectedFY);
-    const header = plot.append("text")
-      .attr("class", "trend-selected-value")
-      .attr("x", 0)
-      .attr("y", -11);
-    header.append("tspan")
-      .attr("class", "trend-selected-value__year")
-      .text(`FY${selectedFY}`);
-    header.append("tspan")
-      .attr("class", "trend-selected-value__planned")
-      .attr("dx", 12)
-      .text(`Planned ${formatDollar(selected.adopted)}`);
-    header.append("tspan")
-      .attr("class", "trend-selected-value__modified")
-      .attr("dx", 12)
-      .text(`Current ${formatDollar(selected.modified)}`);
-
     for (const item of series) {
       plot.append("circle")
         .attr("class", `trend-selected-dot trend-selected-dot--${item.key}`)
         .attr("cx", selectedX)
         .attr("cy", y(selected[item.key]))
-        .attr("r", 6.2);
+        .attr("r", 6.2)
+        .append("title")
+        .text(`FY ${selectedFY}\nPlanned: ${formatDollar(selected.adopted)}\nCurrent modified: ${formatDollar(selected.modified)}`);
     }
   }
 
   const legend = svg.append("g")
     .attr("class", "trend-legend")
-    .attr("transform", `translate(${margin.left},${height - 8})`);
+    .attr("transform", `translate(${margin.left},${height - 22})`);
   const lineEntry = (label, className, xPosition) => {
     const entry = legend.append("g").attr("transform", `translate(${xPosition},0)`);
     entry.append("line")
       .attr("class", `trend-legend__swatch ${className}`)
       .attr("x1", 0).attr("x2", 18).attr("y1", 0).attr("y2", 0);
     entry.append("text").attr("x", 24).attr("y", 4).text(label);
+    return entry;
   };
   const areaEntry = (label, className, xPosition) => {
     const entry = legend.append("g").attr("transform", `translate(${xPosition},0)`);
     entry.append("rect").attr("class", className)
       .attr("x", 0).attr("y", -5).attr("width", 12).attr("height", 10);
     entry.append("text").attr("x", 18).attr("y", 4).text(label);
+    return entry;
   };
 
-  const legendEntries = [
-    { label: "Planned", type: "line", className: "trend-legend__swatch--adopted", width: 70 },
-    { label: "Current modified", type: "line", className: "trend-legend__swatch--modified", width: 130 },
-    { label: "Increase", type: "area", className: "trend-legend__swatch--raised", width: 70 },
-    { label: "Decrease", type: "area", className: "trend-legend__swatch--cut", width: 75 },
-    { label: "Selected FY", type: "line", className: "trend-legend__swatch--selected", width: 90 }
-  ];
-  const slotWidth = innerWidth / legendEntries.length;
-  legendEntries.forEach((entry, index) => {
-    const xPosition = index * slotWidth + Math.max(0, (slotWidth - entry.width) / 2);
-    if (entry.type === "area") areaEntry(entry.label, entry.className, xPosition);
-    else lineEntry(entry.label, entry.className, xPosition);
-  });
+  lineEntry("Planned", "trend-legend__swatch--adopted", 0);
+  lineEntry("Current modified", "trend-legend__swatch--modified", 95);
+  areaEntry("Increase", "trend-legend__swatch--raised", 270);
+  areaEntry("Decrease", "trend-legend__swatch--cut", 105).attr("transform", "translate(105,14)");
+  lineEntry("Selected FY", "trend-legend__swatch--selected", 270).attr("transform", "translate(270,14)");
 }

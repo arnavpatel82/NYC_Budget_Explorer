@@ -1,7 +1,7 @@
 export const config = {
   treemap: { width: 760, height: 700, padding: 3 },
-  trend: { width: 560, height: 290 },
-  bar: { width: 560, height: 410 },
+  trend: { width: 560, height: 310 },
+  bar: { width: 560, height: 430 },
   colors: {
     lower: "#2563eb",
     unchanged: "#f3f4f6",
