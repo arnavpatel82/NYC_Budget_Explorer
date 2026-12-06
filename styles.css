@@ -74,16 +74,93 @@ body {
 
 .trend-line--adopted,
 .trend-legend__swatch--adopted {
-  stroke: black;
+  stroke: #6b7280;
 }
 
 .trend-line--modified,
 .trend-legend__swatch--modified {
-  stroke: gray;
+  stroke: #1f2937;
 }
 
-.trend-point.point-adopted { fill: black; }
-.trend-point.point-modified { fill: gray; }
+.trend-line {
+  fill: none;
+  stroke-width: 2.4px;
+}
+
+.trend-legend__swatch {
+  stroke-width: 2.6px;
+}
+
+.trend-gap {
+  stroke: none;
+}
+
+.trend-line--adopted,
+.trend-legend__swatch--adopted {
+  stroke-dasharray: 6 4;
+}
+
+.trend-point.point-adopted,
+.trend-selected-dot--adopted {
+  fill: #fff;
+  stroke: #6b7280;
+}
+
+.trend-point.point-modified,
+.trend-selected-dot--modified {
+  fill: #1f2937;
+  stroke: #1f2937;
+}
+
+.trend-point,
+.trend-selected-dot {
+  stroke-width: 1.8px;
+}
+
+.trend-selected-dot {
+  stroke-width: 2.4px;
+}
+
+.trend-gap--raised,
+.trend-legend__swatch--raised {
+  fill: rgb(234 88 12 / 25%);
+  stroke: #c2410c;
+}
+
+.trend-gap--cut,
+.trend-legend__swatch--cut {
+  fill: rgb(37 99 235 / 23%);
+  stroke: #2563eb;
+}
+
+.trend-selected-fy,
+.trend-legend__swatch--selected {
+  stroke: #111827;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+}
+
+.trend-selected-fy {
+  stroke-width: 1.6px;
+}
+
+.trend-legend__swatch--selected {
+  stroke-width: 1.6px;
+}
+
+.trend-selected-value {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.trend-selected-value__year { fill: #111827; }
+.trend-selected-value__planned { fill: #6b7280; }
+.trend-selected-value__modified { fill: #1f2937; }
+
+.trend-legend__swatch--raised,
+.trend-legend__swatch--cut {
+  stroke-width: 1px;
+}
 
 .grid-lines .domain {
   display: none;

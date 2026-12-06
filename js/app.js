@@ -50,7 +50,8 @@ async function main() {
 
       renderTrendLine({
         trend: agency ? trendForAgency(model, agency.agencyId) : [],
-        selectedAgency: agency
+        selectedAgency: agency,
+        selectedFY: state.fiscalYear
       });
 
       renderBarGraph({
