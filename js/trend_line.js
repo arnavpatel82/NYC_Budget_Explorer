@@ -141,9 +141,17 @@ export function renderTrendLine({ trend, selectedAgency, selectedFY }) {
     entry.append("text").attr("x", 18).attr("y", 4).text(label);
   };
 
-  lineEntry("Planned", "trend-legend__swatch--adopted", 0);
-  lineEntry("Current modified", "trend-legend__swatch--modified", 92);
-  areaEntry("Raised", "trend-legend__swatch--raised", 250);
-  areaEntry("Cut", "trend-legend__swatch--cut", 324);
-  lineEntry("Selected FY", "trend-legend__swatch--selected", 382);
+  const legendEntries = [
+    { label: "Planned", type: "line", className: "trend-legend__swatch--adopted", width: 70 },
+    { label: "Current modified", type: "line", className: "trend-legend__swatch--modified", width: 130 },
+    { label: "Increase", type: "area", className: "trend-legend__swatch--raised", width: 70 },
+    { label: "Decrease", type: "area", className: "trend-legend__swatch--cut", width: 75 },
+    { label: "Selected FY", type: "line", className: "trend-legend__swatch--selected", width: 90 }
+  ];
+  const slotWidth = innerWidth / legendEntries.length;
+  legendEntries.forEach((entry, index) => {
+    const xPosition = index * slotWidth + Math.max(0, (slotWidth - entry.width) / 2);
+    if (entry.type === "area") areaEntry(entry.label, entry.className, xPosition);
+    else lineEntry(entry.label, entry.className, xPosition);
+  });
 }
