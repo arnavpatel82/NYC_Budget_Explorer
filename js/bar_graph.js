@@ -33,7 +33,7 @@ export function renderBarGraph({ units, selectedAgency }) {
   const rows = plot.selectAll("g.unit-row").data(sortedUnits).join("g")
     .attr("class", "unit-row")
     .attr("transform", (d) => `translate(0,${y(d.unitNumber)})`);
-  rows.append("title").text((d) => `${d.unitName}\nAdopted: ${formatDollar(d.adopted)}\nCurrent modified: ${formatDollar(d.modified)}`);
+  rows.append("title").text((d) => `${d.unitName}\nPlanned: ${formatDollar(d.adopted)}\nCurrent modified: ${formatDollar(d.modified)}`);
 
   const barHeight = Math.min(10, (y.bandwidth() - 4) / 2);
   rows.append("line").attr("class", "unit-planned-line")
@@ -47,9 +47,7 @@ export function renderBarGraph({ units, selectedAgency }) {
   rows.append("text").attr("class", "unit-label")
     .attr("x", -8).attr("y", y.bandwidth() / 2).attr("text-anchor", "end")
     .attr("dominant-baseline", "middle")
-    .text((d) => d.unitName.length > 24 ? `${d.unitName.slice(0, 23)}…` : d.unitName)
-    .append("title")
-    .text((d) => `${d.unitName}\nAdopted: ${formatDollar(d.adopted)}\nCurrent modified: ${formatDollar(d.modified)}`);
+    .text((d) => d.unitName.length > 24 ? `${d.unitName.slice(0, 23)}…` : d.unitName);
 
   plot.append("g").attr("transform", `translate(0,${innerHeight})`)
     .call(d3.axisBottom(x).ticks(4).tickFormat((value) => d3.format("~s")(value).replace("G", "B")));
